@@ -1,7 +1,7 @@
 {
     "app-id": "fr.handbrake.ghb",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "49",
+    "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
     "command": "ghb",
     "finish-args": [
@@ -31,6 +31,15 @@
             "subdirectories": true,
             "no-autodownload": true,
             "autodelete": true
+        },
+        "org.freedesktop.Platform.amd.amf": {
+            "directory": "lib/amf",
+            "version": "26.08",
+            "add-ld-path": "lib",
+            "autodelete": false,
+            "no-autodownload": true,
+            "download-if": "have-kernel-module-amdgpu",
+            "autoprune-unless": "have-kernel-module-amdgpu"
         }
     },
     "modules": [
@@ -70,33 +79,34 @@
                 "--enable-libdovi"
             ],
             "build-options": {
-                "append-path": "/usr/lib/sdk/llvm21/bin:/usr/lib/sdk/rust-stable/bin",
-                "prepend-ld-library-path": "/usr/lib/sdk/llvm21/lib"
+                "append-path": "/usr/lib/sdk/llvm22/bin:/usr/lib/sdk/rust-stable/bin",
+                "prepend-ld-library-path": "/usr/lib/sdk/llvm22/lib"
             },
             "builddir": true,
             "post-install": [
-                "install -d /app/extensions"
+                "install -d /app/extensions",
+                "install -d /app/lib/amf"
             ],
             "sources": [
                 {
-                    "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-source.tar.bz2",
-                    "sha256": "12b046350f2422dc28783ff94229aff4ba5fe5e683431e057355d36163b2593a",
+                    "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-source.tar.bz2",
+                    "sha256": "333af0e30046b5e1e1d5cdd81973f1fdb2a76a2265a85590d5cc74126369bd21",
                     "type": "archive",
                     "strip-components": 1
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libass-0.17.4.tar.gz",
-                    "sha256": "a886b3b80867f437bc55cff3280a652bfa0d37b43d2aff39ddf3c4f288b8c5a8",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libass-0.17.5.tar.gz",
+                    "sha256": "caab4b993dd7be6187c55623b789ed75dddefea6e65938af134637c732fe094a",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "libass-0.17.4.tar.gz"
+                    "dest-filename": "libass-0.17.5.tar.gz"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/jansson-2.15.0.tar.bz2",
-                    "sha256": "a7eac7765000373165f9373eb748be039c10b2efc00be9af3467ec92357d8954",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/jansson-2.15.1.tar.bz2",
+                    "sha256": "f9aa4b3ec8496fee69db94f06f3d76fd4a26b012ee9bf1e917078c2cd2841881",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "jansson-2.15.0.tar.bz2"
+                    "dest-filename": "jansson-2.15.1.tar.bz2"
                 },
                 {
                     "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/x264-snapshot-20250729-3222.tar.gz",
@@ -106,25 +116,32 @@
                     "dest-filename": "x264-snapshot-20250729-3222.tar.gz"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/x265-snapshot-20260216-13309.tar.gz",
-                    "sha256": "a0882bb90826da62a96676c1a7cb7a7beb7f1db901f2775299cbeed03c3eb2a2",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/x265_4.4.tar.gz",
+                    "sha256": "b33b181351b004994cc02a92b4d24f389c2d666caf5edb8a96a43422e0989aee",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "x265-snapshot-20260216-13309.tar.gz"
+                    "dest-filename": "x265_4.4.tar.gz"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dav1d-1.5.3.tar.bz2",
-                    "sha256": "e099f53253f6c247580c554d53a13f1040638f2066edc3c740e4c2f15174ce22",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dav1d-1.5.5.tar.bz2",
+                    "sha256": "afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "dav1d-1.5.3.tar.bz2"
+                    "dest-filename": "dav1d-1.5.5.tar.bz2"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/SVT-AV1-v4.1.0.tar.gz",
-                    "sha256": "6c4c0c44ff0ba3d136d6f57f3a707f9de8e9c866f50f809c1d22a43f0d8c9583",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libudfread-1.2.0.tar.xz",
+                    "sha256": "bb477cbd4cfbfc7787d9d05b71ee5e70430f5cfebf1297497f7e83547958050f",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "SVT-AV1-v4.1.0.tar.gz"
+                    "dest-filename": "libudfread-1.2.0.tar.xz"
+                },
+                {
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/SVT-AV1-4.3.1.tar.gz",
+                    "sha256": "ad94f481cb74821af183f37f4533fc52324b76ffbd98ec7723e282bab0cf9fc4",
+                    "type": "file",
+                    "dest": "download",
+                    "dest-filename": "SVT-AV1-4.3.1.tar.gz"
                 },
                 {
                     "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/zimg-snapshot-20250624.tar.gz",
@@ -134,18 +151,18 @@
                     "dest-filename": "zimg-snapshot-20250624.tar.gz"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/ffmpeg-8.0.2.tar.bz2",
-                    "sha256": "2a8b8840c0bc78f5ed1576f98eba7df00c05f87fd6d07fad16efcd9333016edf",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/ffmpeg-9.1.tar.bz2",
+                    "sha256": "1ba978f21a9cdf3506a98afb6b410f62c42a7225b08952ff437204156dfe7bef",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "ffmpeg-8.0.2.tar.bz2"
+                    "dest-filename": "ffmpeg-9.1.tar.bz2"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libdvdread-7.0.1.tar.bz2",
-                    "sha256": "b69f74d9ceea1ed173b579deba99f669c2cb42f3fd06d7d23b33ff222aa63763",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libdvdread-7.1.1.tar.bz2",
+                    "sha256": "6dec544f502d7af70c5a8f8f19a49ffe2daca60dbd8fc0b4ffe3597fa791c24c",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "libdvdread-7.0.1.tar.bz2"
+                    "dest-filename": "libdvdread-7.1.1.tar.bz2"
                 },
                 {
                     "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libdvdnav-7.0.0.tar.bz2",
@@ -155,39 +172,39 @@
                     "dest-filename": "libdvdnav-7.0.0.tar.bz2"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libbluray-1.4.0.tar.xz",
-                    "sha256": "77937baf07eadda4b2b311cf3af4c50269d2ea3165041f5843d96476c4c92777",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libbluray-1.5.2.tar.bz2",
+                    "sha256": "c7e2d9946132335fd19390831df289a5a6bcc32c432d6661a01da24c0817c072",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "libbluray-1.4.0.tar.xz"
+                    "dest-filename": "libbluray-1.5.2.tar.bz2"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libvpl-2.16.0.tar.gz",
-                    "sha256": "d60931937426130ddad9f1975c010543f0da99e67edb1c6070656b7947f633b6",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/libvpl-2.17.0.tar.gz",
+                    "sha256": "4de3e2faf1e8307fb282e4a43f443191810f6a6b0a484fffa7995ba1c814c6ec",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "libvpl-2.16.0.tar.gz"
+                    "dest-filename": "libvpl-2.17.0.tar.gz"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/AMF-headers-v1.5.0.tar.gz",
-                    "sha256": "d569647fa26f289affe81a206259fa92f819d06db1e80cc334559953e82a3f01",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/AMF-headers-v1.5.3.tar.gz",
+                    "sha256": "0f521ad98041f8001147cded4a660127f18b1c27a801a5cd691bda1fa48381be",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "AMF-headers-v1.5.0.tar.gz"
+                    "dest-filename": "AMF-headers-v1.5.3.tar.gz"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/nv-codec-headers-13.0.19.0.tar.gz",
-                    "sha256": "13da39edb3a40ed9713ae390ca89faa2f1202c9dda869ef306a8d4383e242bee",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/nv-codec-headers-13.1.15.0.tar.gz",
+                    "sha256": "52532ceade3d5c1af62624986f13cf01b63c910576b08c0c278756c5e4b41ad0",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "nv-codec-headers-13.0.19.0.tar.gz"
+                    "dest-filename": "nv-codec-headers-13.1.15.0.tar.gz"
                 },
                 {
-                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dovi_tool-libdovi-3.3.2_vendor.tar.gz",
-                    "sha256": "7a6eac8975ba576cad48eae7e569eebb988bce8f47a0e259647b206e938429cb",
+                    "url": "https://github.com/HandBrake/HandBrake-contribs/releases/download/contribs2/dovi_tool-libdovi-3.4.0_vendor.tar.gz",
+                    "sha256": "d3fcafc092c65609bc358f0e763063f4861d2daa7576d3406747a31c46ce729c",
                     "type": "file",
                     "dest": "download",
-                    "dest-filename": "dovi_tool-libdovi-3.3.2_vendor.tar.gz"
+                    "dest-filename": "dovi_tool-libdovi-3.4.0_vendor.tar.gz"
                 }
             ],
             "modules": [],
@@ -203,7 +220,7 @@
         }
     ],
     "sdk-extensions": [
-        "org.freedesktop.Sdk.Extension.llvm21",
+        "org.freedesktop.Sdk.Extension.llvm22",
         "org.freedesktop.Sdk.Extension.rust-stable"
     ]
 }
